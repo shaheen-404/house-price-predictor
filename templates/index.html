@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>House Price Predictor</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,select{
+
+padding:12px;
+width:100%;
+box-sizing:border-box;
+
+}
+
+button{
+
+padding:14px;
+width:100%;
+margin-top:20px;
+
+}
+
+.result{
+
+margin-top:20px;
+font-size:25px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>House Price Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<div class="grid">
+
+<input name="OverallQual" placeholder="Overall Quality">
+
+<input name="GrLivArea" placeholder="Living Area">
+
+<input name="GarageCars" placeholder="Garage Capacity">
+
+<input name="GarageArea" placeholder="Garage Area">
+
+<input name="TotalBsmtSF" placeholder="Total Basement Area">
+
+<input name="1stFlrSF" placeholder="First Floor Area">
+
+<input name="FullBath" placeholder="Bathrooms">
+
+<input name="TotRmsAbvGrd" placeholder="Rooms Above Ground">
+
+<input name="YearBuilt" placeholder="Year Built">
+
+<input name="YearRemodAdd" placeholder="Year Remodeled">
+
+<select name="MSZoning">
+
+<option value="RL">Residential Low Density</option>
+<option value="RM">Residential Medium</option>
+<option value="FV">Floating Village</option>
+
+</select>
+
+<select name="KitchenQual">
+
+<option value="Ex">Excellent</option>
+<option value="Gd">Good</option>
+<option value="TA">Typical</option>
+<option value="Fa">Fair</option>
+
+</select>
+
+<select name="Heating">
+
+<option value="GasA">Gas</option>
+<option value="GasW">Gas Water</option>
+
+</select>
+
+<select name="Utilities">
+
+<option value="AllPub">
+
+All Public Utilities
+
+</option>
+
+</select>
+
+<select name="BldgType">
+
+<option value="1Fam">
+
+Single Family
+
+</option>
+
+<option value="Twnhs">
+
+Townhouse
+
+</option>
+
+</select>
+
+<select name="LandSlope">
+
+<option value="Gtl">
+
+Gentle
+
+</option>
+
+<option value="Mod">
+
+Moderate
+
+</option>
+
+</select>
+
+<select name="SaleCondition">
+
+<option value="Normal">
+
+Normal
+
+</option>
+
+<option value="Partial">
+
+Partial
+
+</option>
+
+</select>
+
+</div>
+
+<button>
+
+Predict Price
+
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+Predicted House Price:
+₹ {{ prediction }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
